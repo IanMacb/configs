@@ -1,0 +1,293 @@
+#Dumping profiles from G502 X
+!OnboardProfiles
+buttons: 11
+count: 5
+gbuttons: 11
+name: G502 X LIGHTSPEED
+profiles:
+  1: !OnboardProfile
+    angle_snap: 0
+    blue: 255
+    buttons:
+# Left click
+    - !Button {behavior: 8, type: 1, value: 1}
+# Right click
+    - !Button {behavior: 8, type: 1, value: 2}
+# Middle click
+    - !Button {behavior: 8, type: 1, value: 4}
+# Back
+    - !Button {behavior: 8, type: 1, value: 8}
+# G-Shift layer
+    - !Button {behavior: 8, type: 2, value: 0xE3, modifiers: 0}
+    # - !Button {behavior: 9, data: 0, value: 11}
+# Forward
+    - !Button {behavior: 8, type: 1, value: 16}
+# Tilt Left
+    - !Button {behavior: 9, data: 0, value: 1}
+# Tilt Right
+    - !Button {behavior: 9, data: 0, value: 2}
+# Cycle Profile
+    - !Button {behavior: 8, type: 2, value: 0xE3, modifiers: 0}
+# Next DPI
+    - !Button {behavior: 8, type: 2, value: 0x4A, modifiers: 0}
+# Previous DPI
+    - !Button {behavior: 8, type: 2, value: 0x4D, modifiers: 0}
+    enabled: 1
+    gbuttons:
+# Left click
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+# Right click
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+# Middle click
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+# Back
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+# G-Shift layer
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+# Forward
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+# Tilt Left
+    - !Button {behavior: 8, type: 2, modifiers: 0x0A, value: 0x16}
+# Tilt Right
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+# Cycle Profile
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+# Next DPI
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+# Previous DPI
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    green: 255
+    lighting:
+    - !LEDEffectSetting {ID: 0x0, color: 0xFFFFFF, ramp: 0, intensity: 100}
+    - !LEDEffectSetting {ID: 0x0, color: 0xFFFFFF, ramp: 0, intensity: 100}
+    - !LEDEffectSetting {ID: 0x0, color: 0xFFFFFF, ramp: 0, intensity: 100}
+    - !LEDEffectSetting {ID: 0x0, color: 0xFFFFFF, ramp: 0, intensity: 100}
+    name: ''
+    po_timeout: 300
+    power_mode: 255
+    ps_timeout: 60
+    red: 255
+    report_rate: 1
+    reserved: !!binary |
+      //////////8=
+    resolution_default_index: 0
+    resolution_shift_index: 0
+    resolutions:
+    - 400
+    - 400
+    - 400
+    - 400
+    - 400
+    sector: 1
+    write_count: 65535
+  2: !OnboardProfile
+    angle_snap: 0
+    blue: 255
+    buttons:
+    - !Button {behavior: 8, type: 1, value: 1}
+    - !Button {behavior: 8, type: 1, value: 2}
+    - !Button {behavior: 8, type: 1, value: 4}
+    - !Button {behavior: 8, type: 1, value: 8}
+    - !Button {behavior: 9, data: 0, value: 11}
+    - !Button {behavior: 8, type: 1, value: 16}
+    - !Button {behavior: 9, data: 0, value: 1}
+    - !Button {behavior: 9, data: 0, value: 2}
+    - !Button {behavior: 9, data: 0, value: 10}
+    - !Button {behavior: 9, data: 0, value: 3}
+    - !Button {behavior: 9, data: 0, value: 4}
+    enabled: 0
+    gbuttons:
+    - !Button {behavior: 8, type: 1, value: 1}
+    - !Button {behavior: 8, type: 1, value: 2}
+    - !Button {behavior: 8, modifiers: 1, type: 2, value: 23}
+    - !Button {behavior: 8, type: 1, value: 8}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 8, type: 1, value: 16}
+    - !Button {behavior: 8, modifiers: 3, type: 2, value: 43}
+    - !Button {behavior: 8, modifiers: 1, type: 2, value: 43}
+    - !Button {behavior: 8, modifiers: 1, type: 2, value: 39}
+    - !Button {behavior: 8, modifiers: 1, type: 2, value: 29}
+    - !Button {behavior: 8, modifiers: 1, type: 2, value: 27}
+    green: 255
+    lighting:
+    - !LEDEffectSetting {ID: 15, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 15, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 16, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 16, intensity: 100, period: 0}
+    name: ''
+    po_timeout: 300
+    power_mode: 255
+    ps_timeout: 60
+    red: 255
+    report_rate: 2
+    reserved: !!binary |
+      //////////8=
+    resolution_default_index: 2
+    resolution_shift_index: 0
+    resolutions:
+    - 400
+    - 400
+    - 400
+    - 400
+    - 400
+    sector: 2
+    write_count: 65535
+  3: !OnboardProfile
+    angle_snap: 0
+    blue: 255
+    buttons:
+    - !Button {behavior: 8, type: 1, value: 1}
+    - !Button {behavior: 8, type: 1, value: 2}
+    - !Button {behavior: 8, type: 1, value: 4}
+    - !Button {behavior: 8, type: 1, value: 8}
+    - !Button {behavior: 9, data: 0, value: 7}
+    - !Button {behavior: 8, type: 1, value: 16}
+    - !Button {behavior: 9, data: 0, value: 1}
+    - !Button {behavior: 9, data: 0, value: 2}
+    - !Button {behavior: 9, data: 0, value: 10}
+    - !Button {behavior: 9, data: 0, value: 3}
+    - !Button {behavior: 9, data: 0, value: 4}
+    enabled: 0
+    gbuttons:
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    green: 255
+    lighting:
+    - !LEDEffectSetting {ID: 15, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 15, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 16, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 16, intensity: 100, period: 0}
+    name: ''
+    po_timeout: 300
+    power_mode: 255
+    ps_timeout: 60
+    red: 255
+    report_rate: 1
+    reserved: !!binary |
+      //////////8=
+    resolution_default_index: 2
+    resolution_shift_index: 0
+    resolutions:
+    - 400
+    - 400
+    - 400
+    - 400
+    - 400
+    sector: 3
+    write_count: 65535
+  4: !OnboardProfile
+    angle_snap: 0
+    blue: 255
+    buttons:
+    - !Button {behavior: 8, type: 1, value: 1}
+    - !Button {behavior: 8, type: 1, value: 2}
+    - !Button {behavior: 8, type: 1, value: 4}
+    - !Button {behavior: 8, type: 1, value: 8}
+    - !Button {behavior: 9, data: 0, value: 7}
+    - !Button {behavior: 8, type: 1, value: 16}
+    - !Button {behavior: 9, data: 0, value: 1}
+    - !Button {behavior: 9, data: 0, value: 2}
+    - !Button {behavior: 9, data: 0, value: 10}
+    - !Button {behavior: 9, data: 0, value: 3}
+    - !Button {behavior: 9, data: 0, value: 4}
+    enabled: 0
+    gbuttons:
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    green: 255
+    lighting:
+    - !LEDEffectSetting {ID: 15, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 15, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 16, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 16, intensity: 100, period: 0}
+    name: ''
+    po_timeout: 300
+    power_mode: 255
+    ps_timeout: 60
+    red: 255
+    report_rate: 1
+    reserved: !!binary |
+      //////////8=
+    resolution_default_index: 2
+    resolution_shift_index: 0
+    resolutions:
+    - 400
+    - 400
+    - 400
+    - 400
+    - 400
+    sector: 4
+    write_count: 65535
+  5: !OnboardProfile
+    angle_snap: 0
+    blue: 255
+    buttons:
+    - !Button {behavior: 8, type: 1, value: 1}
+    - !Button {behavior: 8, type: 1, value: 2}
+    - !Button {behavior: 8, type: 1, value: 4}
+    - !Button {behavior: 8, type: 1, value: 8}
+    - !Button {behavior: 9, data: 0, value: 7}
+    - !Button {behavior: 8, type: 1, value: 16}
+    - !Button {behavior: 9, data: 0, value: 1}
+    - !Button {behavior: 9, data: 0, value: 2}
+    - !Button {behavior: 9, data: 0, value: 10}
+    - !Button {behavior: 9, data: 0, value: 3}
+    - !Button {behavior: 9, data: 0, value: 4}
+    enabled: 0
+    gbuttons:
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    - !Button {behavior: 15, bytes: !!binary "/////w==\n"}
+    green: 255
+    lighting:
+    - !LEDEffectSetting {ID: 15, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 15, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 16, intensity: 100, period: 0}
+    - !LEDEffectSetting {ID: 16, intensity: 100, period: 0}
+    name: ''
+    po_timeout: 300
+    power_mode: 255
+    ps_timeout: 60
+    red: 255
+    report_rate: 1
+    reserved: !!binary |
+      //////////8=
+    resolution_default_index: 2
+    resolution_shift_index: 0
+    resolutions:
+    - 400
+    - 400
+    - 400
+    - 400
+    - 400
+    sector: 5
+    write_count: 65535
+sectors: 16
+size: 255
+version: 3

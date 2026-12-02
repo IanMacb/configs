@@ -1,0 +1,145 @@
+@define-color grey000 #030910;
+@define-color grey00 #14161a;
+@define-color grey0 #2e3440;
+@define-color grey1 #3b4252;
+@define-color grey2 #434c5e;
+@define-color grey3 #4c566a;
+@define-color white1 #d8dee9;
+@define-color white2 #e5e9f0;
+@define-color white3 #eceff4;
+@define-color blue1 #8fbcbb;
+@define-color blue2 #88c0d0;
+@define-color blue3 #81a1c1;
+@define-color blue4 #5e81ac;
+@define-color red #bf616a;
+@define-color orange #d08770;
+@define-color yellow #ebcb8b;
+@define-color green #a3be8c;
+@define-color purple #b48ead;
+
+* {
+    all: unset;
+    font-family: "Iosevka Nerd Font Propo", monospace;
+}
+
+window#waybar {
+    background: shade(alpha(@grey000, 0.8), 0.6);
+    color: @white1;
+    font-size: 20px
+}
+
+.modules-left {
+    padding: 0 10px;
+}
+
+.modules-right {
+    padding: 0 10px;
+}
+
+#workspaces {
+    min-width: 200px;
+    font-size: 4px;
+    padding: 3px 4px;
+    margin: 8px 0;
+    border-radius: 99px;
+}
+
+#workspaces button {
+    background-color: @white1;
+    color: transparent;
+    padding: 0px 2px;
+    margin: 0 4px;
+    border-radius: 99px;
+}
+
+#workspaces button.empty {
+    background-color: @grey3;
+}
+
+#workspaces button.active {
+    background-color: @white3;
+    min-width: 20px;
+    /* transition: all 200ms ease-in-out; */
+}
+
+#workspaces button.special {
+    background-color: @blue1;
+}
+
+#clock {
+    margin: 0 10px
+}
+
+#window,
+#clock,
+#mpris,
+#wireplumber,
+#backlight,
+#bluetooth,
+#network {
+    margin-right: 4px;
+    min-width: 36px;
+    /* box-shadow: inset 0 -3px; */
+}
+
+#battery,
+#power-profiles-daemon {
+    margin-left: 0px;
+    margin-right: 0px;
+    min-width: 18px;
+    /* box-shadow: inset 0 -3px; */
+}
+
+#window {
+    color: @red
+}
+
+#clock.date {
+    color: @blue4
+}
+
+#clock.time {
+    color: @blue2
+}
+
+#clock.zone {
+    color: @green;
+    margin-right: 20px;
+}
+
+#mpris.info {
+    color: @purple
+}
+
+#mpris.button {
+    margin-right: 20px;
+}
+
+#window:hover,
+#clock.date:hover,
+#clock.time:hover,
+#clock.zone:hover,
+#custom-weather:hover {
+    font-weight: 900
+}
+
+#wireplumber:hover,
+#mpris.button:hover,
+#backlight:hover,
+#bluetooth:hover,
+#network:hover,
+#power-profiles-daemon:hover,
+#battery:hover {
+    color: @white3
+}
+
+tooltip {
+    color: @white2;
+    background-color: @grey0;
+    text-shadow: none;
+}
+
+tooltip * {
+    color: @white2;
+    text-shadow: none;
+}
