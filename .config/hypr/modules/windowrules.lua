@@ -58,8 +58,8 @@ hl.window_rule({match = {class = "com.network.manager"},            float = true
 hl.window_rule({match = {class = "blueman-manager"},                float = true, pin = true, size = {650, 450}, move = {"(monitor_w-670)", "(50)"}, })
 
 -- keep steam and dsicord where they should be
-hl.window_rule({match = {class = "steam"}, workspace = "5" })
-hl.window_rule({match = {class = "discord"}, workspace = "11" })
+-- hl.window_rule({match = {class = "steam"}, workspace = "5" })
+-- hl.window_rule({match = {class = "discord"}, workspace = "11" })
 
 -- TODO dynamic window size on scratchpad if 1 or >1 windows
 -- 
