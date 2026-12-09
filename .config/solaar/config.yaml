@@ -10,7 +10,7 @@
     headset_led_control, headset-onboard-effect, headset_per_zone_lighting, headset-signature-startup, headset-signature-shutdown, headset-signature-passive,
     logivoice-nr-state, logivoice-ng-state, logivoice-comp-state, logivoice-deesser-state, logivoice-depopper-state, logivoice-limiter-state, logivoice-hpf-state]
   _battery: 4100
-  _config_cookie: [76, 253]
+  _config_cookie: [76, 254]
   _modelId: 409FC0980000
   _sensitive: {dpi: false, hires-smooth-invert: false, onboard_profiles: false, report_rate: false}
   _serial: C28D3C95

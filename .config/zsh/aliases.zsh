@@ -1,8 +1,10 @@
 #cfg management
 alias cfg='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
-alias cfga='cfg add'
+alias cfga='cfg add -u'
 alias cfgc='cfg commit -m'
-alias cfgp='cfg push && cfg pull'
+alias cfgac='cfg add -u && cfg commit -m'
+alias cfgp='cfg push'
+alias cfgpp='cfg push && cfg pull'
 
 #built in stuff i use alot
 alias l='ls -Alhv --color=auto --group-directories-first'
@@ -22,6 +24,6 @@ alias pcsyu='sudo pacman -Syu'
 alias updt='sudo pacman -Syu && yay && hyprpm update && ya pkg upgrade && tldr --update'
 
 #git stuff
-alias ga.='git add .'
-alias gcm='git commit -m'
-alias gpp='git push && git pull'
+#alias ga.='git add .'
+#alias gcm='git commit -m'
+#alias gpp='git push && git pull'
