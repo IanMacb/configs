@@ -31,6 +31,11 @@ hl.config({
     },
 })
 
+hl.device({
+    name = "mx-anywhere-3s-mouse",
+    sensitivity = -0.8
+})
+
 hl.config({
     gestures ={
         workspace_swipe_use_r = true
@@ -42,8 +47,6 @@ hl.gesture({
     direction = "horizontal",
     action = "workspace"
 })
-
-
 
 hl.gesture({
     fingers = 3,

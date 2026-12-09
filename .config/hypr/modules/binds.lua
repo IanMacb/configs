@@ -105,8 +105,8 @@ hl.bind("SUPER + Tab", hl.dsp.focus({ workspace = "+1" }))
 hl.bind("SUPER + SHIFT + Tab", hl.dsp.focus({ workspace = "-1" }))
 
 -- Move/resize windows with SUPER + LMB/RMB and dragging
--- hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
--- hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Move/resize windows with SUPER + keyboard keys for trackpad use
 hl.bind("SUPER + Control_L", hl.dsp.window.drag(), { mouse = true })
