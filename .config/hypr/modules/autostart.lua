@@ -8,7 +8,7 @@
 -- Or execute your favorite apps at launch like this:
 
 hl.on("hyprland.start", function ()
-  hl.exec_cmd("hyprpolkitagent")
+  -- hl.exec_cmd("hyprpolkitagent")
   hl.exec_cmd("iio-hyprland")
   hl.exec_cmd("udiskie")
   -- hl.exec_cmd("waybar")

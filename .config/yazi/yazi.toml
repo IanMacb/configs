@@ -31,8 +31,9 @@ ueberzug_offset = [ 0, 0, 0, 0 ]
 
 [opener]
 edit = [
-	{ run = "nano %s", desc = "Nano", for = "unix", block = true },
+	{ run = "micro %s", desc = "Micro", for = "unix", block = true },
 	{ run = "codium %s", desc = "Codium", for = "unix", block = true },
+	{ run = "nano %s", desc = "Nano", for = "unix", block = true },
 ]
 play = [
 	{ run = "xdg-open %s1",    desc = "Play", for = "linux", orphan = true },
