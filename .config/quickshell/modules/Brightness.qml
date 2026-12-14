@@ -82,9 +82,9 @@ Module {
             onStreamFinished: {
                 const dev = text.trim()
                 if (dev.length > 0) {
-                    root._backlightDevice = dev
+                    displayWidget._backlightDevice = dev
                 } else {
-                    root._backlightDevice = ""
+                    displayWidget._backlightDevice = ""
                 }
 
                 readMaxBrightness()

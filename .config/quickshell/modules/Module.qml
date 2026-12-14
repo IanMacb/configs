@@ -20,13 +20,14 @@ Item {
     property alias popupContent: popupLoader.sourceComponent
 
     signal opened()
-    
-    function openModule() {
-        root.opened()
-        moduleOpen = !moduleOpen
-        // if (moduleOpen) {
-        //     root.opened()
-        // }
+
+    function setModule(b) {
+        moduleOpen = b
+        // popup.opacity = moduleOpen
+    }
+
+    function toggleModule() {
+        setModule(!moduleOpen)
     }
 
     function setCloseTimer(b) {
@@ -39,13 +40,13 @@ Item {
         interval: 1500
         repeat: false
         running: false
-        onTriggered: moduleOpen = false
+        onTriggered: setModule(false)
     }
 
     Connections {
         target: topBar
         function onCloseAllPopups() {
-            moduleOpen = false
+            setModule(false)
         }
     }
 
@@ -53,7 +54,7 @@ Item {
         id: focusGrab
         windows: [popup, topBar]
         active: moduleOpen
-        onCleared: moduleOpen = false
+        onCleared: setModule(false)
     }
 
     // widget container
@@ -73,7 +74,6 @@ Item {
             text: textText || ""
             color: Theme.blue1
             font: Theme.font
-            // opacity: 1.0
             horizontalAlignment: Text.AlignRight
             elide: Text.ElideRight
             width: textWidth
@@ -106,7 +106,7 @@ Item {
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                onClicked: openModule()
+                onClicked: toggleModule()
             }
         }
     }
@@ -126,6 +126,8 @@ Item {
         implicitWidth: Theme.moduleWidth
         implicitHeight: Theme.moduleHeight
         color: "transparent"
+
+        // Behavior on opacity { NumberAnimation { duration: Anim.transition; easing.type: Anim.globalCurve; easing.overshoot: Anim.globalOvershoot; easing.amplitude: Anim.globalAmplitude; easing.period: Anim.globalPeriod } }
 
         Rectangle {
             id: moduleWindow
