@@ -24,16 +24,24 @@ Singleton {
     property color purple:    "#b48ead"
 
     // item colors
-    property color barbg:     "#cc000000"
+    property color barbg:"#cc000000"
     property color datecl: blue4
     property color timecl: blue2
     property color zonecl: green
-    
+    property color iconcl: white1 
+    property color iconcautioncl: orange
+    property color iconwarningcl: red
+    property color icongoodcl: green
+    property color iconmutedcl: grey3
+  
+    // font
     property font font: ({
                 family: "Iosevka Nerd Font Propo",
                 pointSize: 16,
                 weight: Font.Medium
             })
+
+
 
     // layouts
     property int topBarHeight: 30

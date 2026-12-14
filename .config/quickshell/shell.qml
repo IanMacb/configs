@@ -3,15 +3,116 @@
 
 import Quickshell
 import QtQuick
-import qs.modules
+import Quickshell.Hyprland
+import Quickshell.Wayland
+import "modules"
 
-// import qs.services
 
-/** Main shell entry point; manages surface orchestration. */
 ShellRoot {
     id: root
 
-    TopBar {
-        id: topBar
+    Variants {
+        model: Quickshell.screens
+
+        delegate: PanelWindow {
+            id: topBar
+
+            required property var modelData
+            screen: modelData
+
+            // --- Fullscreen Detection Logic ---
+            readonly property HyprlandMonitor monitor: Hyprland.monitorFor(screen)
+            // readonly property var toplevel: ToplevelManager.activeToplevel
+            // visible: topLevel ? toplevel.fullscreen : true
+            visible: !FullscreenState.isFullscreen(monitor)
+
+            signal closeAllPopups()
+
+            // Connections {
+            //     target: 
+            //     function onOpened() {
+            //         // console.log("heard")
+            //         topBar.closeAllPopups()
+            //     }
+            // }
+
+            // Listen to Hyprland events to close popups when focus changes
+            Connections {
+                target: Hyprland
+                function onRawEvent(event) {
+                    // Close popups when active window changes or layer closes
+                    if (event.name === "activewindow" || event.name === "activewindowv2") {
+                        topBar.closeAllPopups()
+                    }
+                }
+            }
+
+            // --- Layer Shell Configuration ---
+            WlrLayershell.layer: WlrLayer.Overlay
+            WlrLayershell.namespace: "quickshell-topbar"
+
+            color: Theme.barbg
+            implicitHeight: Theme.topBarHeight
+
+            anchors {
+                top: true
+                left: true
+                right: true
+            }
+
+            Workspaces {
+                id: workspace
+
+                targetMonitor: modelData.name
+
+                anchors {
+                    left: parent.left
+                    leftMargin: Theme.barMargin
+                    verticalCenter: parent.verticalCenter
+                }
+            }
+
+            Clock {
+                id: clockModule
+
+                anchors {
+                    horizontalCenter: parent.horizontalCenter
+                    verticalCenter: parent.verticalCenter
+                }
+            }
+
+            Row {
+                id: systemIcons
+
+                anchors {
+                    right: parent.right
+                    rightMargin: Theme.barMargin
+                    verticalCenter: parent.verticalCenter
+                }
+
+                spacing: 2
+
+                Media {}
+
+                Volume {}
+
+                Brightness {}
+
+                Bluetooth {}
+
+                Network {}
+
+                Battery {}
+            }
+            // Click overlay to close popups - sits on top but propagates clicks
+            // MouseArea {
+            //     anchors.fill: parent
+            //     propagateComposedEvents: true
+            //     onClicked: (mouse) => {
+            //         topBar.closeAllPopups()
+            //         mouse.accepted = false
+            //     }
+            // }
+        }
     }
 }

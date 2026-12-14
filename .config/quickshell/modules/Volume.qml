@@ -2,23 +2,18 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pipewire
-import qs.components
-import qs.config
+import ".."
 
-Row {
-    id: root
+Module {
+    id: volumeWidget
+    property var volumeWidget: volumeWidget
 
-    // --- Volume ---
     readonly property var activeSink: Pipewire.defaultAudioSink
     readonly property bool isMuted: activeSink?.audio?.muted ?? true
     readonly property real volumeLevel: activeSink?.audio?.volume ?? 0.0
-    readonly property color iconColor: Theme.white1
-    // readonly property color iconColor: isMuted ? Theme.yellow : Theme.white1
-
-    PwObjectTracker {
-        objects: root.activeSink ? [root.activeSink] : []
-    }
-
+    
+    readonly property color iconColor: Theme.iconcl
+    property string iconIcon: getIcon()
     function getIcon() {
         if (isMuted) return "";
         if (volumeLevel >= 0.66) return "";
@@ -26,19 +21,17 @@ Row {
         if (volumeLevel > 0 ) return "";
         return "";
     }
-
-    function togglePanel() {
-        openWindow.running = true;
+    
+    PwObjectTracker {
+        objects: volumeWidget.activeSink ? [volumeWidget.activeSink] : []
     }
 
-    Process {
-        id: openWindow
-        running: false
-        command: [ "pwvucontrol" ]
-        stdout: StdioCollector {
-            onStreamFinished: console.log(`line read: ${this.text}`)
+    // panel
+    popupContent: Component {
+        Text {
+            text: "volume!"
+            font: Theme.font
+            color: Theme.iconcl
         }
     }
-
-    Icon {}
 }

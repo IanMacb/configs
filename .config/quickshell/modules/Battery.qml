@@ -2,11 +2,10 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.UPower
-import qs.components
-import qs.config
+import ".."
 
-Row {
-    id: root
+Module {
+    id: batteryWidget
 
     // --- Battery ---
     readonly property var battery: UPower.displayDevice
@@ -21,8 +20,7 @@ Row {
 
     readonly property color iconColor: batteryPct === 100 ? Theme.green : (batteryPct > 20 || batteryCharging || !batteryPresent) ? Theme.white1 : Theme.red
     readonly property color barColor: (powerProfile === 2 ) ? Theme.green : (powerProfile === 0 ? Theme.yellow : Theme.white1)
-
-
+    property string iconIcon: getIcon()
     function getIcon() {
         // if (batteryCharging) return "";
         if (batteryPct >= 99) return "󰁹";
@@ -42,141 +40,125 @@ Row {
         PowerProfiles.profile = n
     }
 
-    function togglePanel() {
-        popupLoader.item.visible = !popupLoader.item.visible
-    }
+    // panel
+    popupContent: Component {
+    // ^ alias popupLoader.sourceComponent
+        Column{
+            // Layout.alignment: Qt.AlignHCenter
+            topPadding: 10
+            // anchors.horizontalCenter: parent.horizontalCenter
+            property int panelWidth: popup.implicitWidth * 0.5
 
-    // Control panel
-    LazyLoader {
-        id: popupLoader
+            // Title
+            Rectangle {
+                implicitWidth: panelWidth
+                implicitHeight: 30
+                // anchors.horizontalCenter: parent.horizontalCenter
+                color: Theme.grey000
+                Text {
+                    anchors.left: parent.left
+                    color: Theme.white1
+                    font: Theme.font
+                    text: "Battery"
+                }
+                Text {
+                    anchors.right: parent.right
+                    color: Theme.white1
+                    font: Theme.font
+                    text: batteryPct === 100 ? "Charged" : (batteryCharging ? "Charging" : "Discharging")
+                }
+            }
 
-        loading: true
-        Panel {
-            // visible: true
-            id: batteryPanel
-            property int panelWidth: batteryPanel.implicitWidth - 20
-            MouseArea{
-                anchors.fill: parent
-                hoverEnabled: true
-                onExited: setPanelTimer(true)
-                onEntered: setPanelTimer(false)
-
-                Column{
-                    // Title
-                    topPadding: 20
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    // spacing: 0
+            // Battery bar
+            Rectangle {
+                implicitWidth: panelWidth
+                implicitHeight: 30
+                color: Theme.grey000
+                Rectangle {
+                    anchors.centerIn: parent
+                    implicitHeight: 12
+                    implicitWidth: panelWidth - 10
+                    radius: 4
+                    color: Theme.grey0
                     Rectangle {
-                        implicitWidth: panelWidth
-                        implicitHeight: 30
-                        color: Theme.grey00
-                        Text {
-                            anchors.left: parent.left
-                            color: Theme.white1
-                            font: Theme.font
-                            text: "Battery"
-                        }
-                        Text {
-                            anchors.right: parent.right
-                            color: Theme.white1
-                            font: Theme.font
-                            text: batteryPct === 100 ? "Charged" : (batteryCharging ? "Charging" : "Discharging")
-                        }
-                    }
-
-                    // Battery bar
-                    Rectangle {
-                        implicitWidth: panelWidth
-                        implicitHeight: 30
-                        color: Theme.grey00
-                        Rectangle {
-                            anchors.centerIn: parent
-                            implicitHeight: 12
-                            implicitWidth: panelWidth - 10
-                            radius: 4
-                            color: Theme.grey0
-                            Rectangle {
-                                implicitHeight: 12
-                                implicitWidth: parent.implicitWidth * batteryPct / 100
-                                radius: 4
-                                color: batteryPct > 20 ? Theme.green : (batteryPct <= 20 ? Theme.yellow : Theme.red)
-                            }
-                        }
-                    }
-
-                    // Battery detailed info
-                    Rectangle{
-                        implicitHeight: 30
-                        implicitWidth: panelWidth
-                        color: Theme.grey000
-                        Row {
-                            anchors.centerIn: parent
-                            spacing: 0
-                            Repeater {
-                                model: [batteryPct + "%", battChangeRate + "W", (batteryCharging ? battTimeToFull : battTimeToEmpty)]
-                                Rectangle {
-                                    required property var modelData
-                                    implicitHeight: 30
-                                    implicitWidth: panelWidth / 3
-                                    color: "transparent"
-                                    Text {
-                                        anchors.centerIn: parent
-                                        color: Theme.white1
-                                        font: Theme.font
-                                        text: modelData + " "
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    Rectangle {
-                        implicitHeight: 30
-                        implicitWidth: panelWidth
-                        color: "transparent"
-                    }
-
-                    // Power profiles
-                    Text {
-                        color: Theme.white1
-                        font: Theme.font
-                        text: "Power Profile"
-                    }
-                    Rectangle {
-                        id: powerProfilesSlider
-                        implicitHeight: 60
-                        implicitWidth: panelWidth
+                        implicitHeight: 12
+                        implicitWidth: parent.implicitWidth * batteryPct / 100
                         radius: 4
-                        color: Theme.grey000
-                        Row {
-                            anchors.centerIn: parent
-                            spacing: 15
-                            Repeater {
-                                model: ["", "", ""]
-                                Rectangle {
-                                    required property int index
-                                    required property string modelData
-                                    implicitHeight: powerProfilesSlider.implicitHeight * 0.8
-                                    implicitWidth: powerProfilesSlider.implicitWidth / 3 * 0.8
-                                    radius : 4
-                                    color: powerProfile === index ? Theme.blue3 : "transparent"
-                                    Behavior on color { ColorAnimation { duration: 150 } }
-                                    
-                                    MouseArea {
-                                        id: mouse       
-                                        anchors.fill: parent
-                                        hoverEnabled: true
-                                        propagateComposedEvents: true
-                                        cursorShape: Qt.PointingHandCursor
-                                        onClicked: setPowerProfile(index)
-                                    }
-                                    Text {
-                                        anchors.centerIn: parent
-                                        color: Theme.white1
-                                        font: Theme.font
-                                        text: modelData
-                                    }
-                                }
+                        color: batteryPct > 20 ? Theme.green : (batteryPct <= 20 ? Theme.yellow : Theme.red)
+                    }
+                }
+            }
+
+            // Battery detailed info
+            Rectangle{
+                implicitHeight: 30
+                implicitWidth: panelWidth
+                color: Theme.grey000
+                Row {
+                    anchors.centerIn: parent
+                    spacing: 0
+                    Repeater {
+                        model: [batteryPct + "%", battChangeRate + "W", (batteryCharging ? battTimeToFull : battTimeToEmpty)]
+                        Rectangle {
+                            required property var modelData
+                            implicitHeight: 30
+                            implicitWidth: panelWidth / 3
+                            color: "transparent"
+                            Text {
+                                anchors.centerIn: parent
+                                color: Theme.white1
+                                font: Theme.font
+                                text: modelData + " "
+                            }
+                        }
+                    }
+                }
+            }
+
+            Rectangle {
+                implicitHeight: 30
+                implicitWidth: panelWidth
+                color: "transparent"
+            }
+
+            // Power profiles
+            Text {
+                color: Theme.white1
+                font: Theme.font
+                text: "Power Profile"
+            }
+            Rectangle {
+                id: powerProfilesSlider
+                implicitHeight: 60
+                implicitWidth: panelWidth
+                radius: 4
+                color: Theme.grey000
+                Row {
+                    anchors.centerIn: parent
+                    spacing: 15
+                    Repeater {
+                        model: ["", "", ""]
+                        Rectangle {
+                            required property int index
+                            required property string modelData
+                            implicitHeight: powerProfilesSlider.implicitHeight * 0.8
+                            implicitWidth: powerProfilesSlider.implicitWidth / 3 * 0.8
+                            radius : 4
+                            color: powerProfile === index ? Theme.blue3 : "transparent"
+                            Behavior on color { ColorAnimation { duration: 150 } }
+                            
+                            MouseArea {  
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                propagateComposedEvents: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: setPowerProfile(index)
+                            }
+                            Text {
+                                anchors.centerIn: parent
+                                color: Theme.white1
+                                font: Theme.font
+                                text: modelData
                             }
                         }
                     }
@@ -184,8 +166,4 @@ Row {
             }
         }
     }
-
-    // Icon
-    Icon {}
-
 }

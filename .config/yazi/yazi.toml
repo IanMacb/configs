@@ -41,11 +41,11 @@ play = [
 	# { run = 'start "" %s1',    desc = "Play", for = "windows", orphan = true },
 	# { run = "termux-open %s1", desc = "Play", for = "android" },
 	# { run = "mediainfo %s1; echo 'Press enter to exit'; read _", block = true, desc = "Show media info", for = "unix" },
-	{ run = "mediainfo %s1 & pause", block = true, desc = "Show media info", for = "windows" },
+	# { run = "mediainfo %s1 & pause", block = true, desc = "Show media info", for = "windows" },
 ]
 open = [
 	{ run = "imv -n %s1 .",    desc = "imv", for = "linux" },
-	{ run = "ln -f %s1 /home/$USER/.config/hypr/wallpaper.link && awww img /home/$USER/.config/hypr/wallpaper.link --transition-type wipe",    desc = "set as wallpaper", for = "linux" },
+	{ run = "$HOME/.local/bin/set-awww.sh %s1",    desc = "set as wallpaper", for = "linux" },
 	{ run = "xdg-open %s1",    desc = "Open", for = "linux" },
 	# { run = "open %s",         desc = "Open", for = "macos" },
 	# { run = 'start "" %s1',    desc = "Open", for = "windows", orphan = true },

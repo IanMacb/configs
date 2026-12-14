@@ -2,30 +2,16 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Networking
-import qs.components
-import qs.config
-import qs.services
+import ".."
 
-
-Row {
+Module {
     id: root
-    // --- Network ---
-
-    // if wifi is on and disconnected then repeat "checkConnectivity" every 2 seconds
-    // Timer {
-    //     id: wifiRecheck
-    //     interval: 2000
-    //     running: true
-    //     repeat: true
-    //     onTriggered: Networking.checkConnectivity()
-    // }
 
     property var wifiDevice: Networking.devices.values.find(d => d.type === DeviceType.Wifi)
     property var active: wifiDevice ? wifiDevice.networks.values.find(n => n.connected) : null
-
-    // readonly property bool ethernetConnected: active.some(dev => dev.networks === undefined && dev.connected)
+    readonly property bool ethernetConnected: active.some(dev => dev.networks === undefined && dev.connected)
     readonly property color iconColor: (active) ? Theme.white1 : Theme.yellow
-
+    property string iconIcon: getIcon()
     function getIcon() {
         if (active) {
             const s = active.signalStrength ?? 0;
@@ -39,18 +25,12 @@ Row {
         if (ethernetConnected) return "󰈀";
     }
 
-    function togglePanel() {
-        openWindow.running = true;
-    }
-
-    Process {
-        id: openWindow
-        running: false
-        command: [ "nmgui" ]
-        stdout: StdioCollector {
-            onStreamFinished: console.log(`line read: ${this.text}`)
+    // panel
+    popupContent: Component {
+        Text {
+            text: "network!"
+            font: Theme.font
+            color: Theme.iconcl
         }
     }
-
-    Icon {}
 }
