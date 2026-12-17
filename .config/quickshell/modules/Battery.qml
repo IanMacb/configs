@@ -41,13 +41,13 @@ Module {
     }
 
     // panel
-    popupContent: Component {
-    // ^ alias popupLoader.sourceComponent
+    panelPosition: [screen.width, Theme.topBarHeight]
+    panelSource: Component {
         Column{
             // Layout.alignment: Qt.AlignHCenter
             topPadding: 10
             // anchors.horizontalCenter: parent.horizontalCenter
-            property int panelWidth: popup.implicitWidth * 0.5
+            property int panelWidth: popup.implicitWidth
 
             // Title
             Rectangle {
@@ -151,6 +151,7 @@ Module {
                                 anchors.fill: parent
                                 hoverEnabled: true
                                 propagateComposedEvents: true
+                                preventStealing: true
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: setPowerProfile(index)
                             }

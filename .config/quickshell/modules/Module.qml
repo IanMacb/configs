@@ -8,60 +8,32 @@ import ".."
 Item {
     id: root
 
+    // vars out
     property var widgetContainer: widgetContainer
     property var widgetIcon: widgetIcon
     property var widgetText: widgetText
-    property var popup: popup
+
+    // vars in
+    property var panelSource: null
+    property var panelPosition: null
 
     implicitHeight: Theme.topBarHeight
     implicitWidth: widgetContainer.width
 
-    property bool moduleOpen: false
-    property alias popupContent: popupLoader.sourceComponent
+    function changePopup() {
+        popupLoader.sourceComponent = panelSource
+        popup.position = panelPosition
 
-    signal opened()
-
-    function setModule(b) {
-        moduleOpen = b
-        // popup.opacity = moduleOpen
-    }
-
-    function toggleModule() {
-        setModule(!moduleOpen)
-    }
-
-    function setCloseTimer(b) {
-        closeTimer.running = b
-    }
-
-
-    Timer {
-        id: closeTimer
-        interval: 1500
-        repeat: false
-        running: false
-        onTriggered: setModule(false)
-    }
-
-    Connections {
-        target: topBar
-        function onCloseAllPopups() {
-            setModule(false)
+        if (popup.tgt !== root.toString()) {
+            popup.tgt = root.toString()
+            popup.isOpen = true
+            return
         }
+        popup.isOpen = !popup.isOpen
     }
 
-    HyprlandFocusGrab {
-        id: focusGrab
-        windows: [popup, topBar]
-        active: moduleOpen
-        onCleared: setModule(false)
-    }
-
-    // widget container
     Row {
         id: widgetContainer
-
-        // signal closeOthers()
 
         spacing: Theme.iconSpacing
 
@@ -81,7 +53,7 @@ Item {
             Behavior on opacity { NumberAnimation { duration: 500 } }
 
         }
-        // icon
+
         Rectangle {
             id: widgetIcon
 
@@ -96,62 +68,19 @@ Item {
                 text: iconIcon
                 color: iconColor
                 font: Theme.font
-                scale: mouse.pressed ? 1.2 : 1.0
 
                 Behavior on color { ColorAnimation { duration: 150 } }
                 Behavior on scale { NumberAnimation { duration: 30 } }
             }
             MouseArea {
-                id: mouse
                 anchors.fill: parent
                 hoverEnabled: true
+                // propagateComposedEvents: true
+                // preventStealing: true
                 cursorShape: Qt.PointingHandCursor
-                onClicked: toggleModule()
-            }
-        }
-    }
-
-    // modulewindow
-    PopupWindow {
-        id: popup
-        visible: moduleOpen
-        anchor {
-            window: topBar
-            rect.x: 1920
-            rect.y: Theme.topBarHeight
-            adjustment: PopupAdjustment.None
-            edges: Edges.Top | Edges.Right
-            gravity: Edges.Bottom | Edges.Left
-        }
-        implicitWidth: Theme.moduleWidth
-        implicitHeight: Theme.moduleHeight
-        color: "transparent"
-
-        // Behavior on opacity { NumberAnimation { duration: Anim.transition; easing.type: Anim.globalCurve; easing.overshoot: Anim.globalOvershoot; easing.amplitude: Anim.globalAmplitude; easing.period: Anim.globalPeriod } }
-
-        Rectangle {
-            id: moduleWindow
-
-            anchors.fill: parent
-            radius: 0
-            color: Theme.barbg
-            Loader {
-                id: popupLoader
-                anchors.fill: parent
-            }
-        }
-
-        MouseArea {
-            anchors.fill: parent
-            hoverEnabled: true
-            onExited: setCloseTimer(true)
-            onEntered: setCloseTimer(false)
-        }
-
-
-        onVisibleChanged: {
-            if (!visible) {
-                moduleOpen = false
+                onPressed: icon.scale = 1.2
+                onReleased: icon.scale = 1.0
+                onClicked: changePopup()
             }
         }
     }

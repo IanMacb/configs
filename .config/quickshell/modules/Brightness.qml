@@ -154,7 +154,8 @@ Module {
     }
 
     // panel
-    popupContent: Component {
+    panelPosition: [screen.width, Theme.topBarHeight]
+    panelSource: Component {
         Text {
             text: "display!"
             font: Theme.font

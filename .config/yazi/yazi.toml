@@ -36,7 +36,8 @@ edit = [
 	{ run = "nano %s", desc = "Nano", for = "unix", block = true },
 ]
 play = [
-	{ run = "xdg-open %s1",    desc = "Play", for = "linux", orphan = true },
+	{ run = "vlc %s1", desc= "VLC", for = "linux" },
+	{ run = "xdg-open %s1", desc = "Play", for = "linux", orphan = true },
 	# { run = "open %s",         desc = "Play", for = "macos" },
 	# { run = 'start "" %s1',    desc = "Play", for = "windows", orphan = true },
 	# { run = "termux-open %s1", desc = "Play", for = "android" },
@@ -44,9 +45,9 @@ play = [
 	# { run = "mediainfo %s1 & pause", block = true, desc = "Show media info", for = "windows" },
 ]
 open = [
-	{ run = "imv -n %s1 .",    desc = "imv", for = "linux" },
+	{ run = "imv -n %s1 .", desc = "imv", for = "linux" },
 	{ run = "$HOME/.local/bin/set-awww.sh %s1",    desc = "set as wallpaper", for = "linux" },
-	{ run = "xdg-open %s1",    desc = "Open", for = "linux" },
+	{ run = "xdg-open %s1", desc = "Open", for = "linux" },
 	# { run = "open %s",         desc = "Open", for = "macos" },
 	# { run = 'start "" %s1',    desc = "Open", for = "windows", orphan = true },
 	# { run = "termux-open %s1", desc = "Open", for = "android" },
@@ -90,11 +91,11 @@ rules = [
 ]
 
 [tasks]
-file_workers     = 3
+file_workers     = 100
 plugin_workers   = 5
-fetch_workers    = 10
-preload_workers  = 10
-process_workers  = 5
+fetch_workers    = 100
+preload_workers  = 100
+process_workers  = 100
 bizarre_retry    = 3
 # image_alloc      = 536870912  # 512MB
 image_alloc      = 0  # unlimited
