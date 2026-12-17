@@ -26,7 +26,7 @@ ShellRoot {
             // visible: topLevel ? toplevel.fullscreen : true
             visible: !FullscreenState.isFullscreen(monitor)
 
-            signal closeAllPopups()
+            // signal closeAllPopups()
 
             // Connections {
             //     target: 
@@ -37,15 +37,15 @@ ShellRoot {
             // }
 
             // Listen to Hyprland events to close popups when focus changes
-            Connections {
-                target: Hyprland
-                function onRawEvent(event) {
-                    // Close popups when active window changes or layer closes
-                    if (event.name === "activewindow" || event.name === "activewindowv2") {
-                        topBar.closeAllPopups()
-                    }
-                }
-            }
+            // Connections {
+            //     target: Hyprland
+            //     function onRawEvent(event) {
+            //         // Close popups when active window changes or layer closes
+            //         if (event.name === "activewindow" || event.name === "activewindowv2") {
+            //             topBar.closeAllPopups()
+            //         }
+            //     }
+            // }
 
             // --- Layer Shell Configuration ---
             WlrLayershell.layer: WlrLayer.Overlay
@@ -111,16 +111,16 @@ ShellRoot {
                 }
                 implicitHeight: Theme.topBarHeight
                 implicitWidth: 5
-                color: Theme.grey1
+                color: Theme.grey0
                 MouseArea {
                     anchors.fill: parent
                     hoverEnabled: true
                     propagateComposedEvents: true
                     preventStealing: true
                     cursorShape: Qt.PointingHandCursor
-                    // onPressed: icon.scale = 1.2
-                    // onReleased: icon.scale = 1.0
-                    // onClicked: changePopup()
+                    onPressed: parent.color = Theme.grey2
+                    onReleased: parent.color = Theme.grey0
+                    // onClicked: 
                 }
             }
             // Click overlay to close popups - sits on top but propagates clicks
@@ -165,20 +165,14 @@ ShellRoot {
 
                 Timer {
                     id: closeTimer
-                    interval: 1500
+                    interval: 1200
                     repeat: false
-                    running: false
+                    running: !popupHover.hovered
                     onTriggered: popup.isOpen = false
                 }
-                // converto to hover handler?
-                MouseArea {
-                    anchors.fill: parent
-                    z: -1.0
-                    hoverEnabled: true
-                    // propagateComposedEvents: true
-                    // preventStealing: true
-                    onEntered: popup.setCloseTimer(false)
-                    onExited: popup.setCloseTimer(true)
+
+                HoverHandler {
+                    id: popupHover
                 }
 
                 HyprlandFocusGrab {

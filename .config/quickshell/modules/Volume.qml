@@ -26,7 +26,7 @@ Module {
         objects: volumeWidget.activeSink ? [volumeWidget.activeSink] : []
     }
 
-    // panel
+    panelSize: [Theme.moduleHeight, Theme.moduleWidth]
     panelPosition: [screen.width, Theme.topBarHeight]
     panelSource: Component {
         Text {

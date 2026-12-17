@@ -26,6 +26,7 @@ Module {
     }
 
     // panel
+    panelSize: [Theme.moduleHeight, Theme.moduleWidth]
     panelPosition: [screen.width, Theme.topBarHeight]
     panelSource: Component {
         Text {

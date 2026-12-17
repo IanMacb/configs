@@ -41,6 +41,7 @@ Module {
     }
 
     // panel
+    panelSize: [Theme.moduleHeight, Theme.moduleWidth]
     panelPosition: [screen.width, Theme.topBarHeight]
     panelSource: Component {
         Column{
@@ -150,8 +151,6 @@ Module {
                             MouseArea {  
                                 anchors.fill: parent
                                 hoverEnabled: true
-                                propagateComposedEvents: true
-                                preventStealing: true
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: setPowerProfile(index)
                             }

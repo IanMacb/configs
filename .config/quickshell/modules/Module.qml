@@ -16,6 +16,7 @@ Item {
     // vars in
     property var panelSource: null
     property var panelPosition: null
+    property var panelSize: null
 
     implicitHeight: Theme.topBarHeight
     implicitWidth: widgetContainer.width
@@ -23,6 +24,7 @@ Item {
     function changePopup() {
         popupLoader.sourceComponent = panelSource
         popup.position = panelPosition
+        popup.size = panelSize
 
         if (popup.tgt !== root.toString()) {
             popup.tgt = root.toString()
@@ -37,7 +39,6 @@ Item {
 
         spacing: Theme.iconSpacing
 
-        // optional text
         Text {
             id: widgetText
 
@@ -75,8 +76,6 @@ Item {
             MouseArea {
                 anchors.fill: parent
                 hoverEnabled: true
-                // propagateComposedEvents: true
-                // preventStealing: true
                 cursorShape: Qt.PointingHandCursor
                 onPressed: icon.scale = 1.2
                 onReleased: icon.scale = 1.0

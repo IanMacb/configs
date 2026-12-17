@@ -14,6 +14,7 @@ Item {
     function changePopup(m) {
         popupLoader.sourceComponent = m.panelSource
         popup.position = m.panelPosition
+        popup.size = m.panelSize
 
         if (popup.tgt !== m.toString()) {
             popup.tgt = m.toString()
@@ -43,10 +44,9 @@ Item {
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                // onPressed: dateLabel.scale = 1.2
-                // onReleased: dateLabel.scale = 1.0
                 onClicked: changePopup(parent)
             }
+            property var panelSize: [Theme.moduleHeight, Theme.moduleWidth]
             property var panelPosition: [(screen.width + Theme.moduleWidth) / 2, Theme.topBarHeight]
             property var panelSource: Component {
                 Text {
@@ -63,6 +63,22 @@ Item {
             text: time
             color: Theme.blue2
             font: Theme.font
+
+            MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: changePopup(parent)
+            }
+            property var panelSize: [Theme.moduleHeight, Theme.moduleWidth]
+            property var panelPosition: [(screen.width + Theme.moduleWidth) / 2, Theme.topBarHeight]
+            property var panelSource: Component {
+                Text {
+                    text: "time!"
+                    font: Theme.font
+                    color: Theme.iconcl
+                }
+            }
         }
 
         Text {
@@ -75,16 +91,76 @@ Item {
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                // onPressed: dateLabel.scale = 1.2
-                // onReleased: dateLabel.scale = 1.0
                 onClicked: changePopup(parent)
             }
+            property var panelSize: [Theme.moduleHeight, Theme.moduleWidth/4]
             property var panelPosition: [(screen.width + Theme.moduleWidth) / 2, Theme.topBarHeight]
             property var panelSource: Component {
-                Text {
-                    text: "timeZone!"
-                    font: Theme.font
-                    color: Theme.iconcl
+                Row {
+                    topPadding: 10
+                    Column {
+                        spacing: 10
+                        Repeater {
+                            model: ["AST", "EST", "CST", "MST", "PST"]
+                            Rectangle {
+                                required property int index
+                                required property string modelData
+                                implicitHeight: 30
+                                implicitWidth: 50
+                                radius : 4
+                                color: zone === modelData ? Theme.blue3 : "transparent"
+                                Behavior on color { ColorAnimation { duration: 150 } }
+                                
+                                MouseArea {  
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    // onClicked: setPowerProfile(index)
+                                }
+                                Text {
+                                    anchors.centerIn: parent
+                                    color: Theme.white1
+                                    font: Theme.font
+                                    text: modelData
+                                }
+                            }
+                        }
+                    }
+                    Column {
+                        spacing: 10
+                        Repeater {
+                            model: ["ADT", "EDT", "CDT", "MDT", "PDT"]
+                            Rectangle {
+                                required property int index
+                                required property string modelData
+                                implicitHeight: 30
+                                implicitWidth: 50
+                                radius : 4
+                                color: zone === modelData ? Theme.blue3 : "transparent"
+                                Behavior on color { ColorAnimation { duration: 150 } }
+                                
+                                MouseArea {  
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    // onClicked: setPowerProfile(index)
+                                }
+                                Text {
+                                    anchors.centerIn: parent
+                                    color: Theme.white1
+                                    font: Theme.font
+                                    text: modelData
+                                }
+                            }
+                        }
+                        Text {
+                            // anchors.centerIn: parent
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            color: Theme.white1
+                            font: Theme.font
+                            text: "ZULU"
+                        }
+                    }
                 }
             }
         }
