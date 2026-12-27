@@ -102,10 +102,6 @@ image_alloc      = 0  # unlimited
 image_bound      = [ 10000, 10000 ]
 suppress_preload = false
 
-[plugin]
-prepend_previewers = [
-    { mime = "text/csv", run = "miller"},
-]
 fetchers = [
 	# MIME-type
 	{ url = "*/",         run = "mime.dir",    prio = "high", group = "mime" },
