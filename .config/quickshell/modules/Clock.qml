@@ -6,6 +6,8 @@ import ".."
 Item {
     id: clockModule
 
+    implicitWidth: container.width
+
     readonly property string date: Qt.formatDateTime(clock.date, "dddd d MMM yyyy")
     readonly property string time: Qt.formatDateTime(clock.date, "h:mm:ss")
     readonly property string zone: Qt.formatDateTime(clock.date, "t")
@@ -30,7 +32,8 @@ Item {
     }
 
     Row {
-        anchors.centerIn: parent
+        id: container
+        anchors.verticalCenter: parent.verticalCenter
         spacing: 10
 
         Text {

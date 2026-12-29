@@ -73,13 +73,12 @@ ShellRoot {
             }
 
             Clock {
-                id: clockModule
-
-                anchors {
-                    horizontalCenter: parent.horizontalCenter
-                    verticalCenter: parent.verticalCenter
-                }
+                anchors.centerIn: parent
             }
+
+            // Weather {
+            //     anchors.centerIn: parent
+            // }
 
             Row {
                 id: systemIcons
