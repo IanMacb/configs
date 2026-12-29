@@ -1,3 +1,6 @@
 [submodule ".config/quickshell"]
 	path = .config/quickshell
 	url = git@github.com:IanMacb/quickshellConfigs.git
+[submodule ".config/hypr"]
+	path = .config/hypr
+	url = git@github.com:IanMacb/hyprConfigs.git
